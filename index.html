@@ -135,6 +135,11 @@ try{if(new Date()>=new Date('2026-12-27T00:00:00')){document.body.classList.remo
   filter:drop-shadow(0 7px 13px rgba(0,0,0,.38));animation:xmBob 3.4s ease-in-out infinite;}
 @keyframes xmBob{0%,100%{transform:translateY(0) rotate(-1deg);}50%{transform:translateY(-6px) rotate(1deg);}}
 @media(max-width:768px){.xmas-on .xmas-santa-sit{width:92px;left:8px;}}
+/* santa deco on every section */
+.xmas-deco{display:none;}
+.xmas-on .xmas-deco{display:block;position:absolute;top:10px;right:14px;width:74px;height:auto;pointer-events:none;z-index:2;transform-origin:50% 90%;
+  filter:drop-shadow(0 4px 8px rgba(0,0,0,.32));animation:xmBob 3.6s ease-in-out infinite;}
+@media(max-width:768px){.xmas-on .xmas-deco{width:50px;top:8px;right:8px;}}
 
 /* welcome card popup */
 .xm-pop-ov{display:none;position:fixed;inset:0;z-index:100070;align-items:center;justify-content:center;background:rgba(8,22,14,.64);backdrop-filter:blur(3px);padding:20px;}
@@ -155,7 +160,7 @@ try{if(new Date()>=new Date('2026-12-27T00:00:00')){document.body.classList.remo
 <div id="xmasStrip" class="xmas-strip" aria-hidden="true">
   <div class="xmas-strip-inner">
     <span class="xm-ic">&#127876;</span>
-    <span>Merry Christmas &nbsp;&#8226;&nbsp; <b>Happy Holidays</b> &nbsp;&#8226;&nbsp; &#2310;&#2346;&#2325;&#2375; &#2332;&#2368;&#2357;&#2344; &#2350;&#2375;&#2306; &#2326;&#2369;&#2358;&#2367;&#2351;&#2366;&#2305; &#2310;&#2319;&#2306; &nbsp;&#127877;</span>
+    <span>Merry Christmas &nbsp;&#8226;&nbsp; &#2310;&#2346;&#2325;&#2375; &#2332;&#2368;&#2357;&#2344; &#2350;&#2375;&#2306; &#2326;&#2369;&#2358;&#2367;&#2351;&#2366;&#2305; &#2310;&#2319;&#2306; &nbsp;&#127877;</span>
     <span class="xm-ic">&#127873;</span>
   </div>
 </div>
@@ -214,6 +219,18 @@ try{if(new Date()>=new Date('2026-12-27T00:00:00')){document.body.classList.remo
       setTimeout(function(){ var p=document.getElementById('xmasPopup'); if(p) p.classList.add('xm-show'); }, 1300);
     }
   }catch(e){}
+  // santa deco on every section (jaise Diwali me diya har section par tha)
+  function xmAddDeco(){
+    if(!document.body.classList.contains('xmas-on')) return;
+    document.querySelectorAll('.section-inner').forEach(function(si){
+      if(si.querySelector('form, .cotton-grid, .cotton-img-wrap')) return;
+      if(si.querySelector('.xmas-deco')) return;
+      si.style.position='relative';
+      var d=document.createElement('img'); d.className='xmas-deco'; d.src='images/xmas_santa.png?v=1'; d.alt='';
+      si.insertBefore(d, si.firstChild);
+    });
+  }
+  if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded', xmAddDeco); } else { xmAddDeco(); }
 })();
 function xmasClose(){ try{sessionStorage.setItem('xmasPopShown','1');}catch(e){} var p=document.getElementById('xmasPopup'); if(p){ p.classList.remove('xm-show'); } }
 </script>
