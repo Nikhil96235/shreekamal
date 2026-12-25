@@ -53,10 +53,11 @@
 </script>
 <link rel="stylesheet" href="style.css"/>
 </head>
-<body class="has-topbar janm-on vishw-on diwali-on offer-on">
+<body class="has-topbar janm-on vishw-on diwali-on offer-on xmas-on">
 <script>try{if(new Date()>=new Date('2026-09-06T00:00:00')){document.body.classList.remove('janm-on');}}catch(e){}
 try{if(new Date()>=new Date('2026-09-19T00:00:00')){document.body.classList.remove('vishw-on');}}catch(e){}
-try{if(new Date()>=new Date('2026-11-13T00:00:00')){document.body.classList.remove('diwali-on');}}catch(e){}</script>
+try{if(new Date()>=new Date('2026-11-13T00:00:00')){document.body.classList.remove('diwali-on');}}catch(e){}
+try{if(new Date()>=new Date('2026-12-27T00:00:00')){document.body.classList.remove('xmas-on');}}catch(e){}</script>
 
 <!-- ===== DIWALI FESTIVE (12 Nov 2026 ko apne aap hat jayega) ===== -->
 <div id="diwaliStrip" class="diwali-strip">
@@ -90,6 +91,134 @@ try{if(new Date()>=new Date('2026-11-13T00:00:00')){document.body.classList.remo
   setTimeout(showPlay, GAP); /* pehli baar bhi 6.5 sec baad */
 })();
 </script>
+
+<!-- ===== CHRISTMAS FESTIVE (27 Dec 2026 ko apne aap hat jayega) ===== -->
+<style>
+/* strip */
+.xmas-strip{display:none;}
+.xmas-on .xmas-strip{display:flex;position:fixed;top:0;left:0;right:0;height:34px;z-index:100040;align-items:center;justify-content:center;
+  background:linear-gradient(90deg,#b5121b,#0b6b2e,#b5121b);color:#fff;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.28);
+  border-bottom:2px solid #f5c542;}
+.xmas-strip-inner{display:flex;align-items:center;gap:12px;font-size:13.5px;font-weight:600;letter-spacing:.3px;white-space:nowrap;padding:0 14px;}
+.xmas-strip-inner b{color:#ffe08a;}
+.xm-ic{font-size:16px;animation:xmTwinkle 1.5s ease-in-out infinite;}
+.xm-ic:last-child{animation-delay:.6s;}
+@keyframes xmTwinkle{0%,100%{transform:scale(1) rotate(-6deg);}50%{transform:scale(1.2) rotate(6deg);}}
+/* push page down for the strip */
+.xmas-on .topbar{top:34px;} .xmas-on .navbar{top:74px;} .xmas-on .hero{padding-top:166px;}
+@media(max-width:768px){ .xmas-strip-inner{font-size:11.5px;gap:7px;} .xmas-on .hero{padding-top:146px;} }
+
+/* flying santa sleigh */
+.xmas-sleigh{display:none;}
+.xmas-on .xmas-sleigh{display:block;position:fixed;top:150px;left:0;width:210px;height:auto;z-index:100035;pointer-events:none;
+  will-change:transform;animation:xmFly 10s linear infinite;filter:drop-shadow(0 7px 11px rgba(0,0,0,.28));}
+@keyframes xmFly{
+  0%{transform:translateX(-280px) translateY(0) rotate(-2deg);}
+  25%{transform:translateX(26vw) translateY(-16px) rotate(2deg);}
+  50%{transform:translateX(52vw) translateY(4px) rotate(-1deg);}
+  75%{transform:translateX(78vw) translateY(-14px) rotate(2deg);}
+  100%{transform:translateX(calc(100vw + 280px)) translateY(0) rotate(-2deg);}
+}
+@media(max-width:768px){.xmas-on .xmas-sleigh{width:140px;top:118px;}}
+
+/* falling gifts + snow */
+.xmas-fall{display:none;}
+.xmas-on .xmas-fall{display:block;position:fixed;inset:0;z-index:100030;pointer-events:none;overflow:hidden;}
+.xm-drop{position:absolute;top:-44px;line-height:1;will-change:transform;
+  animation-name:xmDrop;animation-timing-function:linear;animation-fill-mode:forwards;}
+@keyframes xmDrop{from{transform:translateY(0) rotate(0);}to{transform:translateY(110vh) rotate(var(--r,360deg));}}
+
+/* sitting santa on hero */
+.xmas-santa-sit{display:none;}
+.xmas-on .hero{position:relative;}
+.xmas-on .xmas-santa-sit{display:block;position:absolute;left:20px;bottom:0;width:150px;height:auto;z-index:6;pointer-events:none;
+  filter:drop-shadow(0 7px 13px rgba(0,0,0,.38));animation:xmBob 3.4s ease-in-out infinite;}
+@keyframes xmBob{0%,100%{transform:translateY(0) rotate(-1deg);}50%{transform:translateY(-6px) rotate(1deg);}}
+@media(max-width:768px){.xmas-on .xmas-santa-sit{width:92px;left:8px;}}
+
+/* welcome card popup */
+.xm-pop-ov{display:none;position:fixed;inset:0;z-index:100070;align-items:center;justify-content:center;background:rgba(8,22,14,.64);backdrop-filter:blur(3px);padding:20px;}
+.xm-pop-ov.xm-show{display:flex;}
+.xm-pop-card{position:relative;max-width:360px;width:100%;background:linear-gradient(160deg,#0c7231,#0a5624);border:3px solid #f5c542;border-radius:22px;
+  padding:26px 20px 20px;text-align:center;box-shadow:0 22px 64px rgba(0,0,0,.55);color:#fff;animation:xmPop .4s cubic-bezier(.2,1.1,.3,1);}
+@keyframes xmPop{from{transform:scale(.8) translateY(14px);opacity:0;}to{transform:none;opacity:1;}}
+.xm-pop-img{width:158px;height:auto;margin:-86px auto 4px;display:block;filter:drop-shadow(0 10px 16px rgba(0,0,0,.45));}
+.xm-pop-x{position:absolute;top:10px;right:12px;background:rgba(255,255,255,.18);border:none;color:#fff;width:28px;height:28px;border-radius:50%;font-size:14px;cursor:pointer;line-height:1;}
+.xm-pop-x:hover{background:rgba(255,255,255,.32);}
+.xm-hi{font-family:'Playfair Display',serif;font-size:26px;font-weight:800;color:#ffe08a;margin-top:4px;}
+.xm-en{font-size:14px;margin:8px 10px 0;color:#f3fff5;line-height:1.5;}
+.xm-from{font-size:12.5px;margin-top:12px;color:#cfeedd;font-weight:600;letter-spacing:.3px;}
+.xm-pop-btn{margin-top:14px;background:linear-gradient(135deg,#d62828,#b5121b);color:#fff;border:1.5px solid #ffcf4d;padding:10px 22px;border-radius:30px;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 6px 16px rgba(214,40,40,.5);transition:transform .2s,filter .2s;}
+.xm-pop-btn:hover{transform:translateY(-2px);filter:brightness(1.08);}
+</style>
+
+<div id="xmasStrip" class="xmas-strip" aria-hidden="true">
+  <div class="xmas-strip-inner">
+    <span class="xm-ic">&#127876;</span>
+    <span>Merry Christmas &nbsp;&#8226;&nbsp; <b>Happy Holidays</b> &nbsp;&#8226;&nbsp; &#2310;&#2346;&#2325;&#2375; &#2332;&#2368;&#2357;&#2344; &#2350;&#2375;&#2306; &#2326;&#2369;&#2358;&#2367;&#2351;&#2366;&#2305; &#2310;&#2319;&#2306; &nbsp;&#127877;</span>
+    <span class="xm-ic">&#127873;</span>
+  </div>
+</div>
+
+<img class="xmas-sleigh" src="images/xmas_sleigh.png?v=1" alt="" aria-hidden="true"/>
+<div id="xmasFall" class="xmas-fall" aria-hidden="true"></div>
+
+<div id="xmasPopup" class="xm-pop-ov" aria-hidden="true">
+  <div class="xm-pop-card">
+    <button class="xm-pop-x" onclick="xmasClose()" aria-label="close">&#10005;</button>
+    <img class="xm-pop-img" src="images/xmas_santa.png?v=1" alt="Merry Christmas - Shreekamal"/>
+    <div class="xm-hi">Merry Christmas &#127876;</div>
+    <div class="xm-en">&#2310;&#2346; &#2360;&#2349;&#2368; &#2325;&#2379; &#2325;&#2381;&#2352;&#2367;&#2360;&#2350;&#2360; &#2325;&#2368; &#2361;&#2366;&#2352;&#2381;&#2342;&#2367;&#2325; &#2358;&#2369;&#2349;&#2325;&#2366;&#2350;&#2344;&#2366;&#2319;&#2306;</div>
+    <div class="xm-from">Shreekamal Oil Industries</div>
+    <button class="xm-pop-btn" onclick="xmasClose()">&#127877; Merry Christmas</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  if(!document.body.classList.contains('xmas-on')) return;
+  var fall=document.getElementById('xmasFall');
+  var GIFTS=['\ud83c\udf81','\ud83c\udf80','\ud83d\udd14','\u2b50','\ud83c\udf84','\ud83c\udf85'];
+  var SNOW=['\u2744\ufe0f','\u2745','\u2746'];
+  function drop(x,y,txt,size,dur,fromTop){
+    if(!fall) return;
+    var el=document.createElement('span'); el.className='xm-drop'; el.textContent=txt;
+    if(fromTop){ el.style.left=x+'vw'; } else { el.style.left=x+'px'; el.style.top=y+'px'; }
+    el.style.fontSize=size+'px'; el.style.setProperty('--r',(Math.random()*720-360)+'deg');
+    el.style.animationDuration=dur+'s';
+    fall.appendChild(el);
+    setTimeout(function(){ if(el&&el.parentNode) el.parentNode.removeChild(el); }, dur*1000+250);
+  }
+  function spawnTop(){
+    if(document.hidden) return;
+    var snow=Math.random()<0.5;
+    var txt = snow ? SNOW[Math.random()*SNOW.length|0] : GIFTS[Math.random()*GIFTS.length|0];
+    var size = snow ? (9+Math.random()*9) : (17+Math.random()*16);
+    var dur = snow ? (7+Math.random()*6) : (6+Math.random()*5);
+    drop(Math.random()*100,0,txt,size,dur,true);
+  }
+  setInterval(spawnTop, 430);
+  // gifts dropping from the flying sleigh
+  var sleigh=document.querySelector('.xmas-sleigh');
+  function dropFromSleigh(){
+    if(!sleigh||document.hidden) return;
+    var r=sleigh.getBoundingClientRect();
+    if(r.left>-60 && r.left<window.innerWidth-40){
+      drop(r.left+r.width*0.52, r.top+r.height*0.62, '\ud83c\udf81', 16+Math.random()*8, 3.6+Math.random()*1.8, false);
+    }
+  }
+  setInterval(dropFromSleigh, 600);
+  // welcome popup once per session
+  try{
+    if(!sessionStorage.getItem('xmasPopShown')){
+      setTimeout(function(){ var p=document.getElementById('xmasPopup'); if(p) p.classList.add('xm-show'); }, 1300);
+    }
+  }catch(e){}
+})();
+function xmasClose(){ try{sessionStorage.setItem('xmasPopShown','1');}catch(e){} var p=document.getElementById('xmasPopup'); if(p){ p.classList.remove('xm-show'); } }
+</script>
+<!-- ===== /CHRISTMAS ===== -->
+
 <canvas id="dwFire" class="dw-fire" aria-hidden="true"></canvas>
 <style>
   /* ---- Diwali strip ---- */
@@ -535,7 +664,7 @@ try{if(new Date()>=new Date('2026-11-13T00:00:00')){document.body.classList.remo
     <a href="index.html">Home</a>
     <a href="products.html">Products</a>
     <a href="brands.html">Brands</a>
-    <a href="gallery.html" class="nav-gallery">Gallery<span class="gallery-offer-badge">🎆 दिवाली धमाका ऑफर</span></a>
+    <a href="gallery.html" class="nav-gallery">Gallery<span class="gallery-offer-badge">LUCKY DRAW</span></a>
     <a href="about.html">About</a>
     <a href="contact.html">Contact</a>
     <a href="contact.html" class="nav-cta">Get Quote →</a>
@@ -561,6 +690,7 @@ try{if(new Date()>=new Date('2026-11-13T00:00:00')){document.body.classList.remo
   </div>
 
   <div class="grass-hero"></div>
+  <img class="xmas-santa-sit" src="images/xmas_santa.png?v=1" alt="" aria-hidden="true"/>
 </section>
 
 <!-- STATS BAR -->

@@ -1,0 +1,19 @@
+/* ===== CHRISTMAS (strip + falling gifts) — inner pages. 27 Dec 2026 ko xmas-on apne aap hat jayega ===== */
+.xmas-strip{display:none;}
+.xmas-on .xmas-strip{display:flex;position:fixed;top:0;left:0;right:0;height:34px;z-index:100040;align-items:center;justify-content:center;
+  background:linear-gradient(90deg,#b5121b,#0b6b2e,#b5121b);color:#fff;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.28);border-bottom:2px solid #f5c542;}
+.xmas-strip-inner{display:flex;align-items:center;gap:12px;font-size:13.5px;font-weight:600;letter-spacing:.3px;white-space:nowrap;padding:0 14px;}
+.xmas-strip-inner b{color:#ffe08a;}
+.xm-ic{font-size:16px;animation:xmTwinkle 1.5s ease-in-out infinite;}
+.xm-ic:last-child{animation-delay:.6s;}
+@keyframes xmTwinkle{0%,100%{transform:scale(1) rotate(-6deg);}50%{transform:scale(1.2) rotate(6deg);}}
+/* push navbar + first section down for the strip */
+.xmas-on .navbar{top:34px;}
+.xmas-on .pd-hero{padding-top:154px;}
+.xmas-on .brand-banner{margin-top:106px;}
+/* falling gifts + snow */
+.xmas-fall{display:none;}
+.xmas-on .xmas-fall{display:block;position:fixed;inset:0;z-index:100030;pointer-events:none;overflow:hidden;}
+.xm-drop{position:absolute;top:-44px;line-height:1;will-change:transform;animation-name:xmDrop;animation-timing-function:linear;animation-fill-mode:forwards;}
+@keyframes xmDrop{from{transform:translateY(0) rotate(0);}to{transform:translateY(110vh) rotate(var(--r,360deg));}}
+@media(max-width:768px){.xmas-strip-inner{font-size:11px;gap:6px;padding:0 8px;}}

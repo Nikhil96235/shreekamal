@@ -11,9 +11,21 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
 <link rel="canonical" href="https://shreekamalagro.com/cotton-seed.html"/>
 <link rel="stylesheet" href="style.css"/>
+<link rel="stylesheet" href="xmas.css?v=1"/>
 </head>
-<body class="diwali-on offer-on">
-<script>try{if(new Date()>=new Date('2026-11-13T00:00:00')){document.body.classList.remove('diwali-on');}}catch(e){}</script>
+<body class="diwali-on offer-on xmas-on">
+<script>try{if(new Date()>=new Date('2026-11-13T00:00:00')){document.body.classList.remove('diwali-on');}}catch(e){}
+try{if(new Date()>=new Date('2026-12-27T00:00:00')){document.body.classList.remove('xmas-on');}}catch(e){}</script>
+<!-- ===== CHRISTMAS strip + falling gifts (27 Dec 2026 auto-off) ===== -->
+<div id="xmasStrip" class="xmas-strip" aria-hidden="true">
+  <div class="xmas-strip-inner">
+    <span class="xm-ic">🎄</span>
+    <span>Merry Christmas &nbsp;•&nbsp; <b>Happy Holidays</b> &nbsp;•&nbsp; आपके जीवन में खुशियाँ आएं &nbsp;🎅</span>
+    <span class="xm-ic">🎁</span>
+  </div>
+</div>
+<div id="xmasFall" class="xmas-fall" aria-hidden="true"></div>
+
 
 <!-- NAVBAR -->
 <nav class="navbar" id="navbar">
@@ -25,7 +37,7 @@
     <a href="index.html">Home</a>
     <a href="products.html">Products</a>
     <a href="brands.html">Brands</a>
-    <a href="gallery.html" class="nav-gallery">Gallery<span class="gallery-offer-badge">🎆 दिवाली धमाका ऑफर</span></a>
+    <a href="gallery.html" class="nav-gallery">Gallery<span class="gallery-offer-badge">LUCKY DRAW</span></a>
     <a href="about.html">About</a>
     <a href="contact.html">Contact</a>
     <a href="contact.html" class="nav-cta">Get Quote →</a>
@@ -175,6 +187,7 @@
 </a>
 
 <script src="script.js"></script>
+<script src="xmas.js?v=1"></script>
 <script type="module">
 function applySiteText(data){
   if(!data) return;

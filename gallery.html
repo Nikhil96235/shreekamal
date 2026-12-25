@@ -10,6 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
 <link rel="canonical" href="https://shreekamalagro.com/gallery.html"/>
 <link rel="stylesheet" href="style.css"/>
+<link rel="stylesheet" href="xmas.css?v=1"/>
 <style>
   .gal-wrap{max-width:1200px;margin:0 auto;padding:56px 5% 30px;}
   .gal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px;}
@@ -38,8 +39,19 @@
   @media(max-width:600px){ .lb-nav{font-size:34px;padding:0 8px;} .lb-img{max-width:94%;} }
 </style>
 </head>
-<body class="diwali-on offer-on">
-<script>try{if(new Date()>=new Date('2026-11-13T00:00:00')){document.body.classList.remove('diwali-on');}}catch(e){}</script>
+<body class="diwali-on offer-on xmas-on">
+<script>try{if(new Date()>=new Date('2026-11-13T00:00:00')){document.body.classList.remove('diwali-on');}}catch(e){}
+try{if(new Date()>=new Date('2026-12-27T00:00:00')){document.body.classList.remove('xmas-on');}}catch(e){}</script>
+<!-- ===== CHRISTMAS strip + falling gifts (27 Dec 2026 auto-off) ===== -->
+<div id="xmasStrip" class="xmas-strip" aria-hidden="true">
+  <div class="xmas-strip-inner">
+    <span class="xm-ic">🎄</span>
+    <span>Merry Christmas &nbsp;•&nbsp; <b>Happy Holidays</b> &nbsp;•&nbsp; आपके जीवन में खुशियाँ आएं &nbsp;🎅</span>
+    <span class="xm-ic">🎁</span>
+  </div>
+</div>
+<div id="xmasFall" class="xmas-fall" aria-hidden="true"></div>
+
 
 <!-- NAVBAR -->
 <nav class="navbar" id="navbar">
@@ -51,7 +63,7 @@
     <a href="index.html">Home</a>
     <a href="products.html">Products</a>
     <a href="brands.html">Brands</a>
-    <a href="gallery.html" class="nav-gallery">Gallery<span class="gallery-offer-badge">🎆 दिवाली धमाका ऑफर</span></a>
+    <a href="gallery.html" class="nav-gallery">Gallery<span class="gallery-offer-badge">LUCKY DRAW</span></a>
     <a href="about.html">About</a>
     <a href="contact.html">Contact</a>
     <a href="contact.html" class="nav-cta">Get Quote →</a>
@@ -240,6 +252,7 @@ try{
 }catch(e){}
 </script>
 <script src="script.js"></script>
+<script src="xmas.js?v=1"></script>
 <script type="module">
 // Visit counter (Firebase) — footer me 👁 number
 (async function(){

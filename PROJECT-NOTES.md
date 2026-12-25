@@ -1,6 +1,6 @@
 # 🟢 SHREEKAMAL WEBSITE — MASTER ROOT FILE
 
-> **Last updated:** 5 November 2026
+> **Last updated:** 25 December 2026
 
 ---
 
@@ -99,6 +99,12 @@
   - **Gallery nav badge:** sabhi pages ke navbar me Gallery link par `.nav-gallery` + `<span class="gallery-offer-badge">🎆 दिवाली धमाका ऑफर</span>` (upar floating pill, bounce). CSS style.css me, ab **`.offer-on` gated** (pehle `.diwali-on` tha) → 13 Nov ke baad bhi rehta hai.
   - **VIDEO — LIVE (5 Nov):** user ne naya video diya (gray-bg, ladka→rocket→blast→Happy Diwali). Transparent webm banaya `video/diwali_flow.webm` (VP9 yuva420p, broad gray-key sat<30&avg>168; "Happy Diwali" text ko blast se pehle (t<6.0s) gray-paint se chhupaya, 6.0–6.35s fade-in → text SIRF blast par aata hai). `.dw-video` element index.html me (muted playsinline, NO autoplay/loop), bottom-right corner fixed (**270px desktop / 190px mobile** — v2 me bada kiya), pointer-events none, `.diwali-on` gated). **Behavior:** JS cycle (video ke neeche inline script) — page khulne ke 6.5s baad aati hai → ek baar chalti hai → complete hone par gayab → 6.5s gap → dobara (loop). CSS opacity/visibility `.dw-show` class se fade. **v2 (5 Nov) — RETIMED:** user ne bola "rocket upar tak jaake blast ho" → rise segment (orig frames 119–146, ~5.0–6.1s) ko 2x slow kiya (frame-duplication, Python se build /tmp rebuild possible), blast+Happy Diwali (frame 147+) normal speed. Output 640x362, ~9.08s. Source WhatsApp mp4 reset me gaya → webm ke apne frames se retiming ki (alpha preserve: `ffmpeg -c:v libvpx-vp9`). Purana `Happy_Diwali_Flow.mp4` (purple scene) chhod diya tha.
   - Deploy: 10 HTML + style.css + diya.png + diwali_banner.jpg + diwali_offer1/2/3.jpg. Render-verified desktop+mobile, 0 pageerror. Auto-expire 13 Nov (sirf decoration; offer-on badge+posters rehte hain).
+
+- **CHRISTMAS FESTIVE (25 Dec 2026) — 27 Dec ko auto-expire.** Body class **`xmas-on`** sabhi 10 pages par + expiry inline script (`>= 2026-12-27` par remove). User ki 2 clean transparent PNG: `images/xmas_sleigh.png` (udta Santa+reindeer sleigh, 560px) + `images/xmas_santa.png` (baitha Santa+gift bag, 420px) — pehli watermark wali thi (shutterstock/dreamstime), user ne clean karke di.
+  - **index.html (full festive, inline CSS/JS):** (1) top **strip** red-green 'Merry Christmas • Happy Holidays • ...'. (2) **Udta sleigh** `.xmas-sleigh` fixed top:150px, `xmFly` 10s linear infinite (left→right cross, bob). (3) **Falling gifts+snow** `#xmasFall` — JS har 430ms random 🎁🎀🔔⭐🎄🎅/❄️ drop (`xmDrop` translateY 110vh), + **sleigh se gift drop** (getBoundingClientRect, har 600ms 🎁). (4) **Welcome popup** `#xmasPopup` (green+gold card, baitha santa image, once-per-session sessionStorage `xmasPopShown`, `xmasClose()`). (5) **Baitha Santa** `.xmas-santa-sit` hero section bottom-left (bob). Offsets `.xmas-on .topbar/.navbar/.hero` (166px).
+  - **Inner 9 pages (strip + gifts only):** shared **`xmas.css`** + **`xmas.js`** linked. Strip HTML + `#xmasFall` added. Offsets `.xmas-on .navbar{top:34px}` `.xmas-on .pd-hero{padding-top:154px}` `.xmas-on .brand-banner{margin-top:106px}`. Santa/sleigh/popup NHI (sirf home).
+  - **LUCKY DRAW badge:** purana Diwali nav badge '🎆 दिवाली धमाका ऑफर' ka TEXT badal ke **'LUCKY DRAW'** kiya (sabhi 10 pages). Badge styling/offer-on gating waise hi. Gallery ke Diwali posters user ne bola chhedna mat — waise hi.
+  - Deploy: 10 HTML + xmas.css + xmas.js + xmas_sleigh.png + xmas_santa.png. Render-verified desktop+mobile. (style.css is baar change NHI hua.)
 
 **29 September 2026:**
 - **Admin panel me "Developed by Nikhil Raghav" credit (sirf MASTER ko).** admin.html me `#appView` ke andar `<div class="dev-credit masterOnly">Developed by <b>Nikhil Raghav</b></div>` joda. CSS `.dev-credit`: fixed bottom-right corner pill (subtle gray text, "Nikhil Raghav" green bold). `.masterOnly` class ki wajah se onAuthStateChanged (line ~336) me `myRole!=="master"` par `.hide` lag jata hai → sirf **master admin** login par dikhta hai, normal admin ko nahi. Render-verified: master=visible, admin=display:none, 0 real pageerror. Deploy: admin.html.
