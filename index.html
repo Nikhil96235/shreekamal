@@ -53,11 +53,12 @@
 </script>
 <link rel="stylesheet" href="style.css"/>
 </head>
-<body class="has-topbar janm-on vishw-on diwali-on offer-on xmas-on">
+<body class="has-topbar janm-on vishw-on diwali-on offer-on xmas-on newyear-on">
 <script>try{if(new Date()>=new Date('2026-09-06T00:00:00')){document.body.classList.remove('janm-on');}}catch(e){}
 try{if(new Date()>=new Date('2026-09-19T00:00:00')){document.body.classList.remove('vishw-on');}}catch(e){}
 try{if(new Date()>=new Date('2026-11-13T00:00:00')){document.body.classList.remove('diwali-on');}}catch(e){}
-try{if(new Date()>=new Date('2026-12-27T00:00:00')){document.body.classList.remove('xmas-on');}}catch(e){}</script>
+try{if(new Date()>=new Date('2026-12-27T00:00:00')){document.body.classList.remove('xmas-on');}}catch(e){}
+try{if(new Date()>=new Date('2027-01-01T00:00:00')){document.body.classList.remove('newyear-on');}}catch(e){}</script>
 
 <!-- ===== DIWALI FESTIVE (12 Nov 2026 ko apne aap hat jayega) ===== -->
 <div id="diwaliStrip" class="diwali-strip">
@@ -235,6 +236,53 @@ try{if(new Date()>=new Date('2026-12-27T00:00:00')){document.body.classList.remo
 function xmasClose(){ try{sessionStorage.setItem('xmasPopShown','1');}catch(e){} var p=document.getElementById('xmasPopup'); if(p){ p.classList.remove('xm-show'); } }
 </script>
 <!-- ===== /CHRISTMAS ===== -->
+
+<!-- ===== NEW YEAR 2027 COUNTDOWN (1 Jan 2027 ko apne aap hat jayega) ===== -->
+<style>
+.ny-cd{display:none;}
+.newyear-on .ny-cd{display:block;position:fixed;top:120px;right:14px;z-index:100045;width:252px;pointer-events:none;
+  background:linear-gradient(160deg,#122a4a,#0a1830);border:2px solid #f5c542;border-radius:16px;padding:12px 12px 10px;box-shadow:0 12px 34px rgba(0,0,0,.5);text-align:center;color:#fff;}
+.ny-cd-title{font-family:'Playfair Display',serif;font-weight:800;font-size:14px;color:#ffe08a;letter-spacing:.3px;margin-bottom:9px;}
+.ny-cd-row{display:flex;gap:6px;justify-content:center;}
+.ny-cd-box{flex:1;background:linear-gradient(160deg,#b5121b,#7a0d13);border-radius:10px;padding:7px 2px 5px;border:1px solid rgba(255,207,77,.45);}
+.ny-cd-box span{display:block;font-size:23px;font-weight:800;line-height:1;color:#fff;font-variant-numeric:tabular-nums;}
+.ny-cd-box small{display:block;font-size:9px;margin-top:4px;color:#ffd9a8;letter-spacing:.5px;text-transform:uppercase;}
+@media(max-width:768px){.newyear-on .ny-cd{width:188px;top:112px;right:8px;padding:9px 9px 8px;} .ny-cd-box span{font-size:18px;} .ny-cd-title{font-size:12px;margin-bottom:7px;} .ny-cd-box small{font-size:8px;}}
+</style>
+<div id="nyCountdown" class="ny-cd" aria-hidden="true">
+  <div class="ny-cd-title">&#127881; Happy New Year 2027</div>
+  <div class="ny-cd-row">
+    <div class="ny-cd-box"><span id="nyD">00</span><small>Days</small></div>
+    <div class="ny-cd-box"><span id="nyH">00</span><small>Hrs</small></div>
+    <div class="ny-cd-box"><span id="nyM">00</span><small>Min</small></div>
+    <div class="ny-cd-box"><span id="nyS">00</span><small>Sec</small></div>
+  </div>
+</div>
+<script>
+(function(){
+  if(!document.body.classList.contains('newyear-on')) return;
+  var el=document.getElementById('nyCountdown'); if(!el) return;
+  var D=document.getElementById('nyD'),H=document.getElementById('nyH'),M=document.getElementById('nyM'),S=document.getElementById('nyS');
+  var target=new Date(2027,0,1,0,0,0).getTime(); // local midnight 1 Jan 2027
+  function p(n){return (n<10?'0':'')+n;}
+  var iv=setInterval(tick,1000);
+  function tick(){
+    var diff=target-Date.now();
+    if(diff<=0){
+      el.querySelector('.ny-cd-title').textContent='\ud83c\udf89 Happy New Year 2027! \ud83c\udf89';
+      D.textContent='00';H.textContent='00';M.textContent='00';S.textContent='00';
+      clearInterval(iv); return;
+    }
+    var s=Math.floor(diff/1000);
+    var d=Math.floor(s/86400); s-=d*86400;
+    var h=Math.floor(s/3600); s-=h*3600;
+    var m=Math.floor(s/60); s-=m*60;
+    D.textContent=p(d);H.textContent=p(h);M.textContent=p(m);S.textContent=p(s);
+  }
+  tick();
+})();
+</script>
+<!-- ===== /NEW YEAR COUNTDOWN ===== -->
 
 <canvas id="dwFire" class="dw-fire" aria-hidden="true"></canvas>
 <style>

@@ -19,3 +19,20 @@
   }
   setInterval(spawn,470);
 })();
+
+/* New Year 2027 countdown — independent of xmas-on (chalta hai 1 Jan tak) */
+(function(){
+  if(!document.body.classList.contains('newyear-on')) return;
+  var el=document.getElementById('nyCountdown'); if(!el) return;
+  var D=document.getElementById('nyD'),H=document.getElementById('nyH'),M=document.getElementById('nyM'),S=document.getElementById('nyS');
+  var target=new Date(2027,0,1,0,0,0).getTime();
+  function p(n){return (n<10?'0':'')+n;}
+  var iv=setInterval(tick,1000);
+  function tick(){
+    var diff=target-Date.now();
+    if(diff<=0){ el.querySelector('.ny-cd-title').textContent='\uD83C\uDF89 Happy New Year 2027! \uD83C\uDF89'; D.textContent='00';H.textContent='00';M.textContent='00';S.textContent='00'; clearInterval(iv); return; }
+    var s=Math.floor(diff/1000); var d=Math.floor(s/86400); s-=d*86400; var h=Math.floor(s/3600); s-=h*3600; var m=Math.floor(s/60); s-=m*60;
+    D.textContent=p(d);H.textContent=p(h);M.textContent=p(m);S.textContent=p(s);
+  }
+  tick();
+})();

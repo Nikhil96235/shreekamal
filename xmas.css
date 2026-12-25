@@ -17,3 +17,14 @@
 .xm-drop{position:absolute;top:-44px;line-height:1;will-change:transform;animation-name:xmDrop;animation-timing-function:linear;animation-fill-mode:forwards;}
 @keyframes xmDrop{from{transform:translateY(0) rotate(0);}to{transform:translateY(110vh) rotate(var(--r,360deg));}}
 @media(max-width:768px){.xmas-strip-inner{font-size:11px;gap:6px;padding:0 8px;}}
+
+/* ===== New Year 2027 countdown (1 Jan 2027 ko newyear-on apne aap hat jayega) ===== */
+.ny-cd{display:none;}
+.newyear-on .ny-cd{display:block;position:fixed;top:120px;right:14px;z-index:100045;width:252px;pointer-events:none;
+  background:linear-gradient(160deg,#122a4a,#0a1830);border:2px solid #f5c542;border-radius:16px;padding:12px 12px 10px;box-shadow:0 12px 34px rgba(0,0,0,.5);text-align:center;color:#fff;}
+.ny-cd-title{font-family:'Playfair Display',serif;font-weight:800;font-size:14px;color:#ffe08a;letter-spacing:.3px;margin-bottom:9px;}
+.ny-cd-row{display:flex;gap:6px;justify-content:center;}
+.ny-cd-box{flex:1;background:linear-gradient(160deg,#b5121b,#7a0d13);border-radius:10px;padding:7px 2px 5px;border:1px solid rgba(255,207,77,.45);}
+.ny-cd-box span{display:block;font-size:23px;font-weight:800;line-height:1;color:#fff;font-variant-numeric:tabular-nums;}
+.ny-cd-box small{display:block;font-size:9px;margin-top:4px;color:#ffd9a8;letter-spacing:.5px;text-transform:uppercase;}
+@media(max-width:768px){.newyear-on .ny-cd{width:188px;top:112px;right:8px;padding:9px 9px 8px;}.ny-cd-box span{font-size:18px;}.ny-cd-title{font-size:12px;margin-bottom:7px;}.ny-cd-box small{font-size:8px;}}

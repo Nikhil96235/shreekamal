@@ -13,9 +13,10 @@
 <link rel="stylesheet" href="style.css"/>
 <link rel="stylesheet" href="xmas.css?v=1"/>
 </head>
-<body class="diwali-on offer-on xmas-on">
+<body class="diwali-on offer-on xmas-on newyear-on">
 <script>try{if(new Date()>=new Date('2026-11-13T00:00:00')){document.body.classList.remove('diwali-on');}}catch(e){}
-try{if(new Date()>=new Date('2026-12-27T00:00:00')){document.body.classList.remove('xmas-on');}}catch(e){}</script>
+try{if(new Date()>=new Date('2026-12-27T00:00:00')){document.body.classList.remove('xmas-on');}}catch(e){}
+try{if(new Date()>=new Date('2027-01-01T00:00:00')){document.body.classList.remove('newyear-on');}}catch(e){}</script>
 <!-- ===== CHRISTMAS strip + falling gifts (27 Dec 2026 auto-off) ===== -->
 <div id="xmasStrip" class="xmas-strip" aria-hidden="true">
   <div class="xmas-strip-inner">
@@ -25,6 +26,17 @@ try{if(new Date()>=new Date('2026-12-27T00:00:00')){document.body.classList.remo
   </div>
 </div>
 <div id="xmasFall" class="xmas-fall" aria-hidden="true"></div>
+<!-- New Year 2027 countdown -->
+<div id="nyCountdown" class="ny-cd" aria-hidden="true">
+  <div class="ny-cd-title">🎉 Happy New Year 2027</div>
+  <div class="ny-cd-row">
+    <div class="ny-cd-box"><span id="nyD">00</span><small>Days</small></div>
+    <div class="ny-cd-box"><span id="nyH">00</span><small>Hrs</small></div>
+    <div class="ny-cd-box"><span id="nyM">00</span><small>Min</small></div>
+    <div class="ny-cd-box"><span id="nyS">00</span><small>Sec</small></div>
+  </div>
+</div>
+
 
 
 <!-- NAVBAR -->

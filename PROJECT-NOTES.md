@@ -106,6 +106,8 @@
   - **LUCKY DRAW badge:** purana Diwali nav badge '🎆 दिवाली धमाका ऑफर' ka TEXT badal ke **'LUCKY DRAW'** kiya (sabhi 10 pages). Badge styling/offer-on gating waise hi. Gallery ke Diwali posters user ne bola chhedna mat — waise hi.
   - Deploy: 10 HTML + xmas.css + xmas.js + xmas_sleigh.png + xmas_santa.png. Render-verified desktop+mobile. (style.css is baar change NHI hua.)
 
+- **NEW YEAR 2027 COUNTDOWN (25 Dec 2026) — 1 Jan 2027 ko auto-expire.** Body class **`newyear-on`** sabhi 10 pages par + expiry `>= 2027-01-01` par remove. **Christmas se ALAG timer** (xmas 27 Dec ko jata hai, ye 1 Jan tak chalta hai). Fixed card top-right (`.ny-cd`, top:120px desktop / top:112 mobile) — '🎉 Happy New Year 2027' + 4 boxes Days/Hrs/Min/Sec, JS har 1s tick, target `new Date(2027,0,1,0,0,0)` (viewer ka local midnight). 0 par 'Happy New Year 2027!' dikhata hai. index.html inline; inner 9 pages shared `xmas.css`+`xmas.js` me countdown CSS/JS (alag IIFE, `newyear-on` guarded).
+
 **29 September 2026:**
 - **Admin panel me "Developed by Nikhil Raghav" credit (sirf MASTER ko).** admin.html me `#appView` ke andar `<div class="dev-credit masterOnly">Developed by <b>Nikhil Raghav</b></div>` joda. CSS `.dev-credit`: fixed bottom-right corner pill (subtle gray text, "Nikhil Raghav" green bold). `.masterOnly` class ki wajah se onAuthStateChanged (line ~336) me `myRole!=="master"` par `.hide` lag jata hai → sirf **master admin** login par dikhta hai, normal admin ko nahi. Render-verified: master=visible, admin=display:none, 0 real pageerror. Deploy: admin.html.
 
